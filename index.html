@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크레스티드 게코 시뮬레이터</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>🦎 크레스티드 게코 시뮬레이터</h1>
+            <div class="time-display">
+                <span id="game-time">Day 1 - 12:00</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 게코 상태 패널 -->
+            <div class="stats-panel">
+                <h3>게코 상태</h3>
+                <div class="stat-item">
+                    <span class="stat-label">건강</span>
+                    <div class="stat-bar">
+                        <div class="stat-fill health" id="health-bar"></div>
+                    </div>
+                    <span id="health-value">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">행복도</span>
+                    <div class="stat-bar">
+                        <div class="stat-fill happiness" id="happiness-bar"></div>
+                    </div>
+                    <span id="happiness-value">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">배고픔</span>
+                    <div class="stat-bar">
+                        <div class="stat-fill hunger" id="hunger-bar"></div>
+                    </div>
+                    <span id="hunger-value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">에너지</span>
+                    <div class="stat-bar">
+                        <div class="stat-fill energy" id="energy-bar"></div>
+                    </div>
+                    <span id="energy-value">100%</span>
+                </div>
+            </div>
+
+            <!-- 게코 서식지 -->
+            <div class="habitat-container">
+                <div class="habitat">
+                    <div class="background-elements">
+                        <div class="tree-branch"></div>
+                        <div class="leaves"></div>
+                        <div class="rocks"></div>
+                    </div>
+                    
+                    <!-- 게코 캐릭터 -->
+                    <div class="gecko" id="gecko">
+                        <div class="gecko-body">
+                            <div class="gecko-head">
+                                <div class="gecko-eyes">
+                                    <div class="eye left-eye"></div>
+                                    <div class="eye right-eye"></div>
+                                </div>
+                                <div class="gecko-crest"></div>
+                            </div>
+                            <div class="gecko-tail"></div>
+                        </div>
+                    </div>
+
+                    <!-- 환경 표시기 -->
+                    <div class="environment-indicators">
+                        <div class="indicator temperature">
+                            <span class="icon">🌡️</span>
+                            <span id="temperature">24°C</span>
+                        </div>
+                        <div class="indicator humidity">
+                            <span class="icon">💧</span>
+                            <span id="humidity">65%</span>
+                        </div>
+                        <div class="indicator lighting">
+                            <span class="icon">💡</span>
+                            <span id="lighting">Day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 행동 패널 -->
+            <div class="actions-panel">
+                <h3>행동</h3>
+                <div class="action-buttons">
+                    <button class="action-btn feed-btn" id="feed-btn">
+                        <span class="icon">🍎</span>
+                        <span>먹이 주기</span>
+                    </button>
+                    <button class="action-btn water-btn" id="water-btn">
+                        <span class="icon">💧</span>
+                        <span>물 갈아주기</span>
+                    </button>
+                    <button class="action-btn clean-btn" id="clean-btn">
+                        <span class="icon">🧽</span>
+                        <span>청소하기</span>
+                    </button>
+                    <button class="action-btn play-btn" id="play-btn">
+                        <span class="icon">🎾</span>
+                        <span>놀아주기</span>
+                    </button>
+                    <button class="action-btn sleep-btn" id="sleep-btn">
+                        <span class="icon">😴</span>
+                        <span>재우기</span>
+                    </button>
+                    <button class="action-btn health-btn" id="health-btn">
+                        <span class="icon">🏥</span>
+                        <span>건강 체크</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 먹이 선택 모달 -->
+        <div class="modal" id="feed-modal">
+            <div class="modal-content">
+                <h3>먹이 선택</h3>
+                <div class="food-options">
+                    <button class="food-option" data-food="fruit">
+                        <span class="food-icon">🍎</span>
+                        <span>과일</span>
+                    </button>
+                    <button class="food-option" data-food="cricket">
+                        <span class="food-icon">🦗</span>
+                        <span>귀뚜라미</span>
+                    </button>
+                    <button class="food-option" data-food="gecko-food">
+                        <span class="food-icon">🥄</span>
+                        <span>전용 사료</span>
+                    </button>
+                </div>
+                <button class="close-modal" id="close-feed-modal">닫기</button>
+            </div>
+        </div>
+
+        <!-- 알림 메시지 -->
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

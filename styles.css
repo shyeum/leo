@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 헤더 */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #4a5568;
+}
+
+.time-display {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #718096;
+}
+
+/* 메인 콘텐츠 */
+.main-content {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    gap: 20px;
+}
+
+/* 상태 패널 */
+.stats-panel {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stats-panel h3 {
+    margin-bottom: 20px;
+    color: #4a5568;
+    font-size: 1.3rem;
+}
+
+.stat-item {
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #2d3748;
+}
+
+.stat-bar {
+    width: 100%;
+    height: 20px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.stat-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.stat-fill.health {
+    background: linear-gradient(90deg, #48bb78, #38a169);
+    width: 100%;
+}
+
+.stat-fill.happiness {
+    background: linear-gradient(90deg, #ed8936, #dd6b20);
+    width: 100%;
+}
+
+.stat-fill.hunger {
+    background: linear-gradient(90deg, #f56565, #e53e3e);
+    width: 0%;
+}
+
+.stat-fill.energy {
+    background: linear-gradient(90deg, #4299e1, #3182ce);
+    width: 100%;
+}
+
+/* 서식지 컨테이너 */
+.habitat-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.habitat {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: linear-gradient(to bottom, #87ceeb 0%, #98fb98 50%, #8fbc8f 100%);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid #8fbc8f;
+}
+
+/* 배경 요소들 */
+.background-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.tree-branch {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 200px;
+    height: 20px;
+    background: #8b4513;
+    border-radius: 10px;
+    transform: rotate(-10deg);
+}
+
+.tree-branch::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    width: 150px;
+    height: 15px;
+    background: #8b4513;
+    border-radius: 10px;
+    transform: rotate(30deg);
+}
+
+.leaves {
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #228b22, #006400);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(45deg);
+}
+
+.leaves::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: -30px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #32cd32, #228b22);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(-30deg);
+}
+
+.rocks {
+    position: absolute;
+    bottom: 10%;
+    left: 20%;
+    width: 60px;
+    height: 40px;
+    background: #696969;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.rocks::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 40px;
+    width: 40px;
+    height: 25px;
+    background: #808080;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 게코 캐릭터 */
+.gecko {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gecko:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.gecko-body {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    border-radius: 30px;
+    border: 2px solid #e55a2b;
+}
+
+.gecko-head {
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    border-radius: 50%;
+    border: 2px solid #e55a2b;
+}
+
+.gecko-eyes {
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    width: 30px;
+    height: 20px;
+}
+
+.eye {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #000;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.left-eye {
+    left: 0;
+}
+
+.right-eye {
+    right: 0;
+}
+
+.gecko-crest {
+    position: absolute;
+    top: -5px;
+    left: 15px;
+    width: 20px;
+    height: 15px;
+    background: #ff4500;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.gecko-tail {
+    position: absolute;
+    top: 20px;
+    right: -40px;
+    width: 60px;
+    height: 20px;
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    border-radius: 0 20px 20px 0;
+    border: 2px solid #e55a2b;
+    transform: rotate(-20deg);
+}
+
+/* 환경 표시기 */
+.environment-indicators {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.indicator {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 행동 패널 */
+.actions-panel {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.actions-panel h3 {
+    margin-bottom: 20px;
+    color: #4a5568;
+    font-size: 1.3rem;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.action-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-btn.disabled:hover {
+    transform: none;
+}
+
+.action-btn .icon {
+    font-size: 1.2rem;
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #4a5568;
+}
+
+.food-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.food-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.food-option:hover {
+    background: #edf2f7;
+    border-color: #cbd5e0;
+    transform: translateY(-2px);
+}
+
+.food-icon {
+    font-size: 2rem;
+}
+
+.close-modal {
+    width: 100%;
+    padding: 12px;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.close-modal:hover {
+    background: #cbd5e0;
+}
+
+/* 알림 */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #48bb78;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+    font-weight: 500;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.warning {
+    background: #ed8936;
+}
+
+.notification.error {
+    background: #f56565;
+}
+
+/* 애니메이션 */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.gecko.happy {
+    animation: bounce 1s ease-in-out;
+}
+
+.gecko.sleeping {
+    opacity: 0.7;
+}
+
+.gecko.sleeping .eye {
+    height: 2px;
+    background: #666;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .stats-panel,
+    .actions-panel {
+        order: 2;
+    }
+    
+    .habitat-container {
+        order: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        padding: 10px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .habitat {
+        height: 300px;
+    }
+    
+    .gecko-body {
+        width: 80px;
+        height: 40px;
+    }
+    
+    .gecko-head {
+        width: 35px;
+        height: 35px;
+        top: -15px;
+        left: -8px;
+    }
+    
+    .gecko-tail {
+        width: 40px;
+        height: 15px;
+        right: -25px;
+        top: 12px;
+    }
+}
